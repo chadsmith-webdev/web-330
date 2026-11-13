@@ -20,6 +20,7 @@ function setupRoom() {
   let roomTables = document.querySelectorAll('#room > div.table'); // Tables in the banquet hall
   let storageTables = document.querySelectorAll('#storage > div.table'); // Tables in the storage room
   let zIndexCounter = 0; // Count the highest z-Index value
+  let startingX, startingY; // initial pointer coordinates
 
   // Function to calculate available seats in the room layout
   function countSeats() {
@@ -46,5 +47,14 @@ function setupRoom() {
       // Grab the table in response to the pointerdown event
       storageCopy.addEventListener('pointerdown', grabTable);
     };
+  }
+
+  // Grab a table from the banquet hall
+  function grabTable() {
+    startingX = e.clientX;
+    startingY = e.clientY;
+    e.target.style.touchAction = 'none';
+    zIndexCounter++;
+    e.target.style.zIndex = zIndexCounter;
   }
 }
