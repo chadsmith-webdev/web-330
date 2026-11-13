@@ -42,6 +42,9 @@ function setupRoom() {
       storageCopy.style.zIndex = zIndexCounter;
 
       countSeats();
+
+      // Grab the table in response to the pointerdown event
+      storageCopy.addEventListener('pointerdown', grabTable);
     };
   }
 }
