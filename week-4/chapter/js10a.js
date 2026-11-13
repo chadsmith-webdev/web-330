@@ -21,6 +21,7 @@ function setupRoom() {
   let storageTables = document.querySelectorAll('#storage > div.table'); // Tables in the storage room
   let zIndexCounter = 0; // Count the highest z-Index value
   let startingX, startingY; // initial pointer coordinates
+  let tableX, tableY; // initial table coordinates
 
   // Function to calculate available seats in the room layout
   function countSeats() {
@@ -56,5 +57,11 @@ function setupRoom() {
     e.target.style.touchAction = 'none';
     zIndexCounter++;
     e.target.style.zIndex = zIndexCounter;
+
+    tableX = e.target.offsetLeft;
+    tableY = e.target.offsetTop;
+
+    e.target.addEventListener('pointermove', moveTable);
+    e.target.addEventListener('pointerup', dropTable);
   }
 }
