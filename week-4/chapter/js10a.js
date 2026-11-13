@@ -51,7 +51,7 @@ function setupRoom() {
   }
 
   // Grab a table from the banquet hall
-  function grabTable() {
+  function grabTable(e) {
     startingX = e.clientX;
     startingY = e.clientY;
     e.target.style.touchAction = 'none';
@@ -66,7 +66,7 @@ function setupRoom() {
   }
 
   // Move the table along with the pointer
-  function moveTable() {
+  function moveTable(e) {
     let currentX = e.clientX;
     let currentY = e.clientY;
     let deltaX = currentX - startingX;
@@ -77,7 +77,7 @@ function setupRoom() {
     e.target.style.top = tableY + deltaY + 'px';
   }
 
-  function dropTable() {
+  function dropTable(e) {
     e.target.removeEventListener('pointermove', moveTable);
     e.target.removeEventListener('pointerup', dropTable);
   }
