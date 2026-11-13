@@ -64,4 +64,21 @@ function setupRoom() {
     e.target.addEventListener('pointermove', moveTable);
     e.target.addEventListener('pointerup', dropTable);
   }
+
+  // Move the table along with the pointer
+  function moveTable() {
+    let currentX = e.clientX;
+    let currentY = e.clientY;
+    let deltaX = currentX - startingX;
+    let deltaY = currentY - startingY;
+
+    // Calculate the table's new position
+    e.target.style.left = tableX + deltaX + 'px';
+    e.target.style.top = tableY + deltaY + 'px';
+  }
+
+  function dropTable() {
+    e.target.removeEventListener('pointermove', moveTable);
+    e.target.removeEventListener('pointerup', dropTable);
+  }
 }
