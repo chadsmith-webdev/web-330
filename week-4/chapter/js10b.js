@@ -15,4 +15,13 @@ function initMap() {
   // Page objects
   let displayMap = document.getElementById('displayMap');
   let routeBox = document.getElementById('routeBox');
+
+  // Create a map to the oak Top House
+  let oakTopHouse = { lat: 39.96118, lng: -82.99879 };
+
+  let myMap = new google.maps.Map(displayMap, {
+    zoom: 11,
+    center: oakTopHouse,
+    fullscreenControl: false,
+  });
 }
