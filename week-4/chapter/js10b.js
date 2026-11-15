@@ -24,4 +24,11 @@ function initMap() {
     center: oakTopHouse,
     fullscreenControl: false,
   });
+
+  // Add a marker for the Oak Top House
+  new google.maps.Marker({
+    position: oakTopHouse,
+    map: myMap,
+    title: 'Oak Top House',
+  });
 }
