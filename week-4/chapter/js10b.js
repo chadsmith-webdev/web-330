@@ -53,6 +53,15 @@ function initMap() {
       destination: oakTopHouse,
       travelMode: 'DRIVING',
     };
+
+    // Generate directions for the route
+    routeFind.route(myRoute, function (result, status) {
+      if (status == 'OK') {
+        routeDraw.setDirections(result);
+      } else {
+        routeBox.textContent = 'Directions Unavailable: ' + status;
+      }
+    });
   }
 
   // In case of geolocation error
