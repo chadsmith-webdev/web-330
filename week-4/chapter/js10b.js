@@ -58,6 +58,9 @@ function initMap() {
     routeFind.route(myRoute, function (result, status) {
       if (status == 'OK') {
         routeDraw.setDirections(result);
+        // Display route and directions
+        routeDraw.setMap(myMap);
+        routeDraw.setPanel(routeBox);
       } else {
         routeBox.textContent = 'Directions Unavailable: ' + status;
       }
