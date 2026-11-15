@@ -46,6 +46,13 @@ function initMap() {
     // Set up direction service and rendering
     let routeFind = new google.maps.DirectionsService();
     let routeDraw = new google.maps.DirectionsRenderer();
+
+    // Drive from current location to oak Top House
+    let myRoute = {
+      origin: myPosition,
+      destination: oakTopHouse,
+      travelMode: 'DRIVING',
+    };
   }
 
   // In case of geolocation error
