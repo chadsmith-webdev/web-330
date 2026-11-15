@@ -40,7 +40,12 @@ function initMap() {
       lat: pos.coords.latitude,
       lng: pos.coords.longitude,
     };
+
     console.log(myPosition);
+
+    // Set up direction service and rendering
+    let routeFind = new google.maps.DirectionsService();
+    let routeDraw = new google.maps.DirectionsRenderer();
   }
 
   // In case of geolocation error
