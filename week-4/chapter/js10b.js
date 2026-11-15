@@ -31,4 +31,20 @@ function initMap() {
     map: myMap,
     title: 'Oak Top House',
   });
+
+  // Get the device's current position
+  navigator.geolocation.getCurrentPosition(getPos, handleError);
+
+  function getPos(pos) {
+    let myPosition = {
+      lat: pos.coords.latitude,
+      lng: pos.coords.longitude,
+    };
+    console.log(myPosition);
+  }
+
+  // In case of geolocation error
+  function handleError(err) {
+    console.log('Geolocation error: ' + err.message);
+  }
 }
