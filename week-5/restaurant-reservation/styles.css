@@ -1,0 +1,56 @@
+/*
+  Pragmatic JavaScript
+  Chapter 2
+  Programming Assignment
+
+  Author: Chad Smith
+  Date: 2026-11-19
+  Filename: styles.css
+*/
+
+/* Add your CSS styles here */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  padding: 2%;
+}
+.form-container {
+  display: flex;
+
+  justify-content: center;
+  background-color: black;
+  color: antiquewhite;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  margin: 0 auto;
+  height: 250px;
+  width: 500px;
+  padding: 2%;
+  border-radius: 12px;
+}
+
+form {
+  background-color: brown;
+  padding: 2%;
+  border-radius: 8px;
+  width: 100%;
+}
+
+label,
+input {
+  margin: 10px 0;
+}
+
+#submitBtn {
+  background-color: black;
+  color: antiquewhite;
+  padding: 2%;
+  border-radius: 8px;
+}
+
+#message {
+  margin-left: 16px;
+}
